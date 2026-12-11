@@ -1460,9 +1460,36 @@
   color:#111;
 }
 
+/* ===== CHRISTMAS BANNER ===== */
+.xmas-banner{
+  background: linear-gradient(90deg, #c41e3a, #1a7a2e);
+  color: #fff;
+  text-align: center;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ===== SNOWFALL ===== */
+.snowflake{
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  font-size: 14px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.8;
+  animation: snowfall linear infinite;
+}
+@keyframes snowfall{
+  0%{ transform: translateY(0) rotate(0deg); opacity: 0.8; }
+  100%{ transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+}
+
 /* ===== COUNTDOWN URGENCY TIMER ===== */
 .countdown-bar{
-  background: linear-gradient(90deg, #0b79bf, #0a5e96);
+  background: linear-gradient(90deg, #c41e3a, #8b0000);
   color: #fff;
   padding: 10px 12px;
   display: flex;
@@ -1512,6 +1539,40 @@
 
 .subtitle{
   margin: 4px 0 6px !important;
+}
+
+.xmas-gift-box{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #fff7e6, #fff0f0);
+  border: 1px dashed #c41e3a;
+  border-radius: 6px;
+}
+.gift-icon{
+  font-size: 28px;
+  animation: gift-bounce 1.5s ease-in-out infinite;
+}
+.gift-text{
+  font-size: 13px;
+  color: #333;
+  line-height: 1.4;
+}
+.gift-text strong{
+  color: #c41e3a;
+  font-size: 14px;
+}
+.gift-sub{
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+@keyframes gift-bounce{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.15) rotate(-5deg); }
 }
 
 .stock-warning{
@@ -1725,10 +1786,13 @@
     </div>
   </header>
 
+<!-- CHRISTMAS BANNER -->
+<div class="xmas-banner">🎄 Christmas Sale — Up to 65% OFF! Free Delivery 🎁</div>
+
 <!-- COUNTDOWN URGENCY -->
 <div class="countdown-bar">
-  <span class="fire-ico">🔥</span>
-  <span>Deal ends today!</span>
+  <span class="fire-ico">🎅</span>
+  <span>Christmas Deal ends today!</span>
   <div class="countdown-timer">
     <span class="cd-block" id="cdH">00</span>
     <span class="cd-sep">:</span>
@@ -1828,6 +1892,14 @@
   <span class="delivery-range" id="singleDeliveryRange">Get It Tomorrow!</span>
   <a class="tcs" href="#">T&Cs Apply</a>
 </div>
+
+      <div class="xmas-gift-box">
+        <span class="gift-icon">🎁</span>
+        <div class="gift-text">
+          <strong>FREE Mystery Gift</strong> included with your order!
+          <span class="gift-sub">Limited Christmas bonus — while stock lasts</span>
+        </div>
+      </div>
 
       <div class="stock-warning">Only <strong>4</strong> left at this price</div>
 
@@ -2669,6 +2741,24 @@ selectOffer(0);
   }
   tick();
   setInterval(tick, 1000);
+})();
+</script>
+
+<script>
+(function(){
+  var flakes = ['❄','❅','❆','✦'];
+  var count = 25;
+  for(var i = 0; i < count; i++){
+    var s = document.createElement('span');
+    s.className = 'snowflake';
+    s.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.fontSize = (10 + Math.random()*14) + 'px';
+    s.style.animationDuration = (5 + Math.random()*10) + 's';
+    s.style.animationDelay = Math.random()*10 + 's';
+    s.style.opacity = 0.4 + Math.random()*0.5;
+    document.body.appendChild(s);
+  }
 })();
 </script>
 
